@@ -37,6 +37,10 @@ return {
                 mocha = function(mocha)
                     return {
                         TroubleNormal = { bg = mocha.base },
+                        -- float window
+                        NormalFloat = { bg = mocha.mantle },
+                        FloatBorder = { fg = mocha.mantle, bg = mocha.mantle },
+                        FloatTitle = { fg = mocha.base, bg = mocha.mauve },
                     }
                 end,
             }
