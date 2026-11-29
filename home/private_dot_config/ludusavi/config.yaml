@@ -18,6 +18,8 @@ roots:
     path: "<home>/.var/app/com.usebottles.bottles/data/bottles/bottles/*"
   - store: heroic
     path: "<home>/games/launcher/heroic"
+  - store: otherWine
+    path: "<home>/games/launcher/heroic/prefixes/*"
   - store: otherHome
     path: "<home>"
 redirects:
