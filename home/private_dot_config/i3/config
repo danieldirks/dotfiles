@@ -169,6 +169,7 @@ assign [class="steam"]                             $ws3
 assign [class="heroic"]                            $ws3
 assign [class="Lutris"]                            $ws3
 assign [class="gamescope"]                         $ws3
+assign [class="(?i)bottles"]                       $ws3
 assign [class="discord"]                           $ws4
 assign [class="signal"]                            $ws4
 assign [class="Spotify"]                           $ws5
@@ -180,6 +181,7 @@ for_window [window_role="pop-up"]             floating enable
 for_window [class="^Steam$"]                  floating enable
 for_window [class="^Steam$" title="^Steam$"]  floating disabled
 for_window [class="gamescope"]                floating enable, border none, focus
+for_window [class="^steam_app_"]              fullscreen enable
 
 # scratchpad
 for_window [class="scratchpad"] move scratchpad
