@@ -1,0 +1,8 @@
+{{- if and (eq .chezmoi.os "linux") (not .headless) -}}
+#!/bin/bash
+set -e
+
+# make flatpak apps follow the system theme
+flatpak override --user --env=GTK_THEME=Catppuccin-Mocha
+flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro
+{{- end }}
