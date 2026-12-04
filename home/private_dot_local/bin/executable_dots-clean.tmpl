@@ -20,6 +20,17 @@ sudo pacman -Rns $(pacman -Qtdq)
 echo -e "\n${HI}flatpak uninstall --unused${CL}"
 flatpak uninstall --unused
 
+{{ if eq .osid "linux-arch" -}}
+#################
+### snapshots ###
+#################
+
+if command -v snapper >/dev/null && [[ $(findmnt -no FSTYPE /) == "btrfs" ]] && sudo snapper list-configs 2>/dev/null | grep -q '^root'; then
+    echo -e "\n${HI}snapper cleanup${CL}"
+    sudo snapper -c root cleanup number
+fi
+{{- end }}
+
 ###################
 ### clear cache ###
 ###################

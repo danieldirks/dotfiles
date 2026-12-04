@@ -1,6 +1,7 @@
 {{- if eq .osid "linux-arch" -}}
 
 {{- $packages := (list "acpi" "chezmoi" "dnsutils" "fcitx5" "imagemagick" "make" "power-profiles-daemon" "rsync" "thermald" "udisks2" "unzip" "xdg-user-dirs" "linux-headers" "mkinitcpio-firmware") -}}
+{{- $packages = concat $packages (list "snapper" "snap-pac") -}}
 {{- $packages = concat $packages (list "networkmanager" "openvpn" "networkmanager-openvpn" "nm-connection-editor" "network-manager-applet" "networkmanager-dmenu" "ufw") -}}
 {{- $packages = concat $packages (list "bluez" "bluez-utils" "blueberry") -}}
 {{- $packages = concat $packages (list "git" "git-delta") -}}

@@ -1,0 +1,10 @@
+{{- if eq .osid "linux-arch" -}}
+#!/bin/bash
+set -e
+
+# setup if root is btrfs and no "root" config exists yet
+if [[ $(findmnt -no FSTYPE /) == "btrfs" ]] && ! sudo snapper list-configs 2>/dev/null | grep -q '^root'; then
+    echo "setup snapper config on btrfs root ..."
+    sudo snapper -c root create-config /
+fi
+{{- end }}

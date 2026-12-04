@@ -7,6 +7,14 @@ set -e
 
 
 {{ if eq .osid "linux-arch" -}}
+SNAPPER_PRE=""
+if command -v snapper >/dev/null && [[ $(findmnt -no FSTYPE /) == "btrfs" ]] && sudo snapper list-configs 2>/dev/null | grep -q '^root'; then
+    SNAPPER_PRE=$(sudo snapper -c root create --type pre --cleanup-algorithm number --print-number --description "dots-update")
+fi
+{{- end }}
+
+
+{{ if eq .osid "linux-arch" -}}
 ############
 ### arch ###
 ############
@@ -70,3 +78,10 @@ chezmoi update
 
 echo -e "\n${HI}chezmoi git status${CL}"
 chezmoi git status
+
+
+{{ if eq .osid "linux-arch" -}}
+if [[ -n ${SNAPPER_PRE:-} ]]; then
+    sudo snapper -c root create --type post --pre-number "$SNAPPER_PRE" --description "dots-update"
+fi
+{{- end }}

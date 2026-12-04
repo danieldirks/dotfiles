@@ -31,3 +31,24 @@ fi
 echo -e "\n${HI}copy steam input mappings${CL}"
 rsync -a "${XDG_DATA_HOME:-$HOME/.local/share}"/Steam/userdata/*/241100/remote/controller_config/ "$MAPPINGS/steam-input/" 2>/dev/null || true
 {{- end }}
+
+{{ if eq .osid "linux-arch" -}}
+#################
+### snapshots ###
+#################
+
+echo -e "\n${HI}authenticate sudo${CL}"
+sudo -v
+
+# restore a snapshot (find the number with `sudo snapper -c root list`):
+#   live file restore: sudo snapper -c root undochange <n>...<n+1>
+#   single file:       sudo snapper -c root undochange <n>...<n+1> <path>
+#   full rollback:     sudo snapper -c root rollback <n> && reboot
+
+if command -v snapper >/dev/null && [[ $(findmnt -no FSTYPE /) == "btrfs" ]] && sudo snapper list-configs 2>/dev/null | grep -q '^root'; then
+    echo -e "\n${HI}snapper create${CL}"
+    SNAP=$(sudo snapper -c root create --type single --cleanup-algorithm number --print-number --description "dots-backup")
+    sudo snapper -c root modify --userdata important=yes "$SNAP"
+    sudo snapper -c root list
+fi
+{{- end }}
