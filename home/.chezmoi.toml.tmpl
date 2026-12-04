@@ -27,6 +27,16 @@
 {{-   $gaming = true -}}
 {{- end -}}
 
+{{/* set machine specific properties */}}
+{{- $machine := dict "display_width" "" "display_height" "" -}}
+{{- $machines := dict
+    "Desktop" (dict
+        "display_width"  "5120"
+        "display_height" "1440"
+    )
+-}}
+{{- if hasKey $machines .chezmoi.hostname -}}{{- $machine = index $machines .chezmoi.hostname -}}{{- end -}}
+
 {{/* configuration */}}
 {{- if not $ephemeral -}}
 {{-   if stdinIsATTY -}}
@@ -43,6 +53,8 @@ sourceDir = {{ .chezmoi.sourceDir | quote }}
 [data]
     email = {{ $email | quote }}
     caldav_url = {{ $caldav_url | quote }}
+    display_width = {{ $machine.display_width | quote }}
+    display_height = {{ $machine.display_height | quote }}
     ephemeral = {{ $ephemeral }}
     gaming = {{ $gaming }}
     headless = {{ $headless }}
