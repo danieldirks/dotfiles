@@ -1,6 +1,6 @@
 {{- if eq .osid "linux-arch" -}}
 
-{{- $packages := (list "acpi" "chezmoi" "dnsutils" "fcitx5" "imagemagick" "make" "power-profiles-daemon" "rsync" "thermald" "udisks2" "unzip" "xdg-user-dirs" "linux-headers" "mkinitcpio-firmware") -}}
+{{- $packages := (list "acpi" "bind" "chezmoi" "fcitx5" "imagemagick" "make" "power-profiles-daemon" "rsync" "thermald" "udisks2" "unzip" "xdg-user-dirs" "linux-headers" "mkinitcpio-firmware") -}}
 {{- $packages = concat $packages (list "snapper" "snap-pac") -}}
 {{- $packages = concat $packages (list "networkmanager" "openvpn" "networkmanager-openvpn" "nm-connection-editor" "network-manager-applet" "networkmanager-dmenu" "ufw") -}}
 {{- $packages = concat $packages (list "bluez" "bluez-utils" "blueberry") -}}
@@ -8,7 +8,7 @@
 {{- $packages = concat $packages (list "podman" "podman-compose" "podman-docker" "kubectl" "helm" "opentofu") -}}
 {{- $packages = concat $packages (list "qmk") -}}
 {{- $packages = concat $packages (list "zsh" "fastfetch" "zoxide" "fd" "fzf" "ripgrep" "btop" "bat") -}}
-{{- $packages = concat $packages (list "python" "python-pip" "npm" "cargo") -}}
+{{- $packages = concat $packages (list "python" "python-pip" "npm" "rust") -}}
 {{- $packages = concat $packages (list "xdg-desktop-portal" "xdg-desktop-portal-gtk") -}}
 {{- $packages = concat $packages (list "gnupg" "keepassxc" "libfido2" "libsecret") -}}
 {{- $packages = concat $packages (list "khal" "khard" "pimsync") -}}
@@ -20,7 +20,7 @@
 {{- if not .headless -}}
 {{- $packages = concat $packages (list "ly") -}}
 {{- $packages = concat $packages (list "xorg-server" "xorg-xinit" "xorg-apps" "xclip" "xss-lock" "autorandr" "unclutter" "xdotool" "wmctrl") -}}
-{{- $packages = concat $packages (list "i3-wm" "i3-gaps" "i3status" "i3blocks" "i3blocks-contrib" "sysstat" "pacman-contrib" "i3lock" "picom" "dunst" "feh" "conky" "dex" "rofi" "libqalculate" "scrot") -}}
+{{- $packages = concat $packages (list "i3-wm" "i3status" "i3blocks" "i3blocks-contrib" "sysstat" "pacman-contrib" "i3lock" "picom" "dunst" "feh" "conky" "dex" "rofi" "libqalculate" "scrot") -}}
 {{- $packages = concat $packages (list "wayland" "wlr-randr" "wdisplays" "kanshi" "wl-clipboard") -}}
 {{- $packages = concat $packages (list "sway" "swaybg" "sway-nvidia") -}}
 {{- $packages = concat $packages (list "alsa-utils" "pipewire" "pipewire-audio" "pipewire-alsa" "pipewire-pulse" "pipewire-jack" "easyeffects" "lsp-plugins-lv2") -}}
