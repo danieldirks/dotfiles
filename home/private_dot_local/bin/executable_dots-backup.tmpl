@@ -14,4 +14,20 @@ set -e
 
 echo -e "\n${HI}ludusavi backup${CL}"
 ludusavi backup --force --no-force-cloud-conflict
+
+
+################
+### mappings ###
+################
+
+MAPPINGS="$(xdg-user-dir GAMES)/mappings"
+mkdir -p "$MAPPINGS/input-remapper" "$MAPPINGS/steam-input"
+
+echo -e "\n${HI}copy input-remapper presets${CL}"
+if [[ -d ${XDG_CONFIG_HOME:-$HOME/.config}/input-remapper/presets ]]; then
+    rsync -a "${XDG_CONFIG_HOME:-$HOME/.config}/input-remapper/presets/" "$MAPPINGS/input-remapper/"
+fi
+
+echo -e "\n${HI}copy steam input mappings${CL}"
+rsync -a "${XDG_DATA_HOME:-$HOME/.local/share}"/Steam/userdata/*/241100/remote/controller_config/ "$MAPPINGS/steam-input/" 2>/dev/null || true
 {{- end }}
