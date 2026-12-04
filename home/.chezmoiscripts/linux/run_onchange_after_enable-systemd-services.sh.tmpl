@@ -11,6 +11,10 @@ sudo systemctl enable ly@tty9.service
 sudo systemctl enable paccache.timer
 sudo systemctl enable ollama.service
 
+{{ if .gaming -}}
+sudo systemctl enable input-remapper.service
+{{- end }}
+
 systemctl --user daemon-reload
 systemctl --user enable pipewire.socket
 systemctl --user enable pipewire.service
