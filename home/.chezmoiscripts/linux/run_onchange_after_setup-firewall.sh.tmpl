@@ -1,0 +1,11 @@
+{{- if eq .osid "linux-arch" -}}
+#!/bin/bash
+set -e
+
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+sudo ufw deny ssh
+
+sudo ufw --force enable
+{{- end }}
