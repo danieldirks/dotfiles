@@ -180,7 +180,7 @@ for_window [window_role="app"]                floating enable
 for_window [window_role="pop-up"]             floating enable
 for_window [class="^Steam$"]                  floating enable
 for_window [class="^Steam$" title="^Steam$"]  floating disabled
-for_window [class="gamescope"]                floating enable, border none, focus
+for_window [class="gamescope"]                floating enable, focus
 for_window [class="^steam_app_"]              fullscreen enable
 
 # scratchpad
