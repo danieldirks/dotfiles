@@ -1,8 +1,3 @@
-# use ibus
-GTK_IM_MODULE=ibus
-QT_IM_MODULE=ibus
-XMODIFIERS=@im=ibus
-
 # vulkan renderer for sway/wlroots (required for HDR output)
 WLR_RENDERER=vulkan
 PROTON_ENABLE_WAYLAND_DRIVER=1

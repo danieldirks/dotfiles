@@ -1,12 +1,10 @@
 #!/bin/sh
 
-# run ~/.xprofile
-[[ -f ~/.xprofile ]] && . ~/.xprofile
-
 # load ~/.Xresources
 # most distplay managers do this automatically
 [[ -f ~/.Xresources ]] && xrdb -merge -I$HOME ~/.Xresources
 
+dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP=i3 GTK_IM_MODULE QT_IM_MODULE XMODIFIERS
+
 # start i3wm
-#export XDG_CURRENT_DESKTOP=GNOME
 exec i3

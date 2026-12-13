@@ -20,7 +20,7 @@
 {{- if not .headless -}}
 {{- $packages = concat $packages (list "ly") -}}
 {{- $packages = concat $packages (list "xorg-server" "xorg-xinit" "xorg-apps" "xclip" "xss-lock" "autorandr" "unclutter" "xdotool" "wmctrl") -}}
-{{- $packages = concat $packages (list "i3-wm" "i3status" "i3blocks" "i3blocks-contrib" "sysstat" "pacman-contrib" "i3lock" "picom" "dunst" "feh" "conky" "dex" "rofi" "libqalculate" "scrot") -}}
+{{- $packages = concat $packages (list "i3-wm" "i3status" "i3blocks" "i3blocks-contrib" "sysstat" "pacman-contrib" "i3lock" "picom" "dunst" "feh" "conky" "dex" "rofi" "libqalculate" "scrot" "flameshot") -}}
 {{- $packages = concat $packages (list "wayland" "wlr-randr" "wdisplays" "kanshi" "wl-clipboard") -}}
 {{- $packages = concat $packages (list "sway" "swaybg" "sway-nvidia") -}}
 {{- $packages = concat $packages (list "alsa-utils" "pipewire" "pipewire-audio" "pipewire-alsa" "pipewire-pulse" "pipewire-jack" "easyeffects" "lsp-plugins-lv2") -}}

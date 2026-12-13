@@ -20,11 +20,10 @@ export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
 export MANPATH="/opt/homebrew/opt/coreutils/libexec/gnuman:${MANPATH}"
 {{- end }}
 
-# ibus
-export GTK_IM_MODULE=ibus
-export SDK_IM_MODULE=ibus
-export QT_IM_MODULE=ibus
-export XMODIFIERS=@im=ibus
+# fcitx5
+export GTK_IM_MODULE=fcitx5
+export QT_IM_MODULE=fcitx5
+export XMODIFIERS=@im=fcitx5
 
 # xdg (keep the session type set by the display manager, e.g. wayland)
 export XDG_SESSION_TYPE="${XDG_SESSION_TYPE:-x11}"
