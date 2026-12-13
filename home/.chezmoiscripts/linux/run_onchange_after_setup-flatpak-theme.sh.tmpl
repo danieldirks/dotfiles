@@ -4,5 +4,6 @@ set -e
 
 # make flatpak apps follow the system theme
 flatpak override --user --env=GTK_THEME=Catppuccin-Mocha
+flatpak override --user --env=XCURSOR_THEME=catppuccin-mocha-rosewater-cursors --env=XCURSOR_SIZE=16
 flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro
 {{- end }}
