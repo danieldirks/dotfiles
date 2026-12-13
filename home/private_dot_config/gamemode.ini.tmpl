@@ -17,5 +17,7 @@ apply_gpu_optimisations=accept-responsibility
 gpu_device=0
 
 [custom]
-# start=notify-send "GameMode started"
-# end=notify-send "GameMode ended"
+{{- if .display_output }}
+start = {{ .chezmoi.homeDir }}/.local/bin/gaming-hdr on {{ .display_output }}
+end = {{ .chezmoi.homeDir }}/.local/bin/gaming-hdr off {{ .display_output }}
+{{- end }}

@@ -1,0 +1,12 @@
+#!/bin/bash
+# gamemode [custom] hook: toggle HDR on a sway output. Hooks run without a
+# shell and with a minimal env — keep this self-contained.
+# Usage: gaming-hdr on|off <output>
+PATH=/usr/bin:/bin
+state="$1"
+output="$2"
+sock=$(ls /run/user/"$(id -u)"/sway-ipc.*.sock 2>/dev/null | head -1)
+[ -n "$sock" ] || exit 0  # no sway session (e.g. i3/X11)
+# swaymsg may print "Unable to receive IPC response" after a modeset; the
+# change is still applied, so its exit code is not fatal
+swaymsg -s "$sock" output "$output" hdr "$state" 2>/dev/null
