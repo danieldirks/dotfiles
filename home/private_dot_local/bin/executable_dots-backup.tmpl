@@ -24,8 +24,8 @@ MAPPINGS="$(xdg-user-dir GAMES)/mappings"
 mkdir -p "$MAPPINGS/input-remapper" "$MAPPINGS/steam-input"
 
 echo -e "\n${HI}copy input-remapper presets${CL}"
-if [[ -d ${XDG_CONFIG_HOME:-$HOME/.config}/input-remapper/presets ]]; then
-    rsync -a "${XDG_CONFIG_HOME:-$HOME/.config}/input-remapper/presets/" "$MAPPINGS/input-remapper/"
+if [[ -d ${XDG_CONFIG_HOME:-$HOME/.config}/input-remapper-2/presets ]]; then
+    rsync -a "${XDG_CONFIG_HOME:-$HOME/.config}/input-remapper-2/presets/" "$MAPPINGS/input-remapper/"
 fi
 
 echo -e "\n${HI}copy steam input mappings${CL}"
