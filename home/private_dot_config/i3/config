@@ -21,7 +21,7 @@ bindsym $mod+n exec networkmanager_dmenu
 bindsym $mod+t exec i3-sensible-terminal
 bindsym $mod+F1 exec librewolf
 bindsym $mod+F2 exec nemo
-bindsym $mod+F3 workspace $ws1; exec i3-sensible-terminal -e /bin/zsh -c "source ~/.zshrc && neomutt"
+bindsym $mod+F3 workspace $ws1; exec thunderbird
 
 # media control
 bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
