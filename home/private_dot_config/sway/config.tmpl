@@ -82,8 +82,8 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # scratchpad
-bindsym $mod+Shift+minus move scratchpad
-bindsym $mod+minus scratchpad show, resize set 60 ppt 60 ppt, move position center
+bindsym $mod+Shift+minus floating enable, resize set 1920 px 1080 px, move position center, move scratchpad
+bindsym $mod+minus scratchpad show
 
 # power management
 set $locker $HOME/.config/i3/lock.sh
@@ -189,8 +189,8 @@ for_window [class="^Steam$" title="^Steam$"]  floating disabled
 for_window [class="gamescope"]                floating enable, focus
 for_window [class="^steam_app_"]              fullscreen enable
 
-# scratchpad (centered floating window, sized relative to the workspace)
-for_window [app_id="scratchpad"] move scratchpad, resize set 60 ppt 60 ppt, move position center
+# scratchpad
+for_window [app_id="scratchpad"] floating enable, resize set 1920 px 1080 px, move position center, move scratchpad
 
 # zoom
 for_window [app_id="zoom"] floating enable
@@ -288,7 +288,8 @@ popup_during_fullscreen smart
 #############
 
 # session env
-exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_IM_MODULE QT_IM_MODULE XMODIFIERS
+exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec --no-startup-id systemctl --user import-environment XMODIFIERS QT_IM_MODULES
 
 # autostart desktop entries from $XDG_CONFIG_HOME/autostart and /etc/xdg/autostart
 # create with: dex -c <path> -t ~/.config/autostart/
@@ -298,7 +299,7 @@ exec --no-startup-id /usr/lib/mate-polkit/polkit-mate-authentication-agent-1
 # mouse settings
 input type:pointer {
     accel_profile "flat"
-    pointer_accel 0
+    pointer_accel -0.72
 }
 # keyboard layout is customized at firmware level (QMK), nothing to set here
 seat seat0 hide_cursor 3000
@@ -315,7 +316,7 @@ output "*" bg ~/.wallpaper.jpg fill
 exec_always --no-startup-id killall conky; sleep 1 && conky  # needs compositor for transparency
 
 # scratchpad
-exec --no-startup-id alacritty --class scratchpad --command nvim -c "VimwikiIndex"
+exec --no-startup-id alacritty --class scratchpad -o window.dimensions.columns=240 -o window.dimensions.lines=63 --command nvim -c "VimwikiIndex"
 
 # output (machine config from .chezmoi.toml.tmpl)
 {{ if .display_output -}}

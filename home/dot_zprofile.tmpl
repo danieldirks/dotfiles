@@ -20,10 +20,14 @@ export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
 export MANPATH="/opt/homebrew/opt/coreutils/libexec/gnuman:${MANPATH}"
 {{- end }}
 
-# fcitx5
-export GTK_IM_MODULE=fcitx5
-export QT_IM_MODULE=fcitx5
-export XMODIFIERS=@im=fcitx5
+unset GTK_IM_MODULE SDK_IM_MODULE QT_IM_MODULE
+export XMODIFIERS=@im=fcitx
+export QT_IM_MODULES="wayland;fcitx"
+export SDL_IM_MODULE=fcitx
 
 # xdg (keep the session type set by the display manager, e.g. wayland)
 export XDG_SESSION_TYPE="${XDG_SESSION_TYPE:-x11}"
+
+if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+    export PROTON_ENABLE_HDR=1
+fi

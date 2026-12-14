@@ -4,7 +4,8 @@
 # most distplay managers do this automatically
 [[ -f ~/.Xresources ]] && xrdb -merge -I$HOME ~/.Xresources
 
-dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP=i3 GTK_IM_MODULE QT_IM_MODULE XMODIFIERS
+dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP=i3
+systemctl --user import-environment XMODIFIERS QT_IM_MODULES
 
 # start i3wm
 exec i3
