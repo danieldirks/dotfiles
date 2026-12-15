@@ -18,6 +18,6 @@ gpu_device=0
 
 [custom]
 {{- if .display_output }}
-start = {{ .chezmoi.homeDir }}/.local/bin/gaming-hdr on {{ .display_output }}
-end = {{ .chezmoi.homeDir }}/.local/bin/gaming-hdr off {{ .display_output }}
+start = {{ .chezmoi.homeDir }}/.local/bin/sway-hdr on {{ .display_output }}
+end = {{ .chezmoi.homeDir }}/.local/bin/sway-hdr off {{ .display_output }}
 {{- end }}
