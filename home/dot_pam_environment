@@ -1,4 +1,4 @@
-# vulkan renderer for sway/wlroots (required for HDR output)
+# vulkan renderer for sway and gamescope (also on x11)
 WLR_RENDERER=vulkan
 PROTON_ENABLE_WAYLAND_DRIVER=1
 

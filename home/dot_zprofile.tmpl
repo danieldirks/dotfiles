@@ -28,6 +28,10 @@ export SDL_IM_MODULE=fcitx
 # xdg (keep the session type set by the display manager, e.g. wayland)
 export XDG_SESSION_TYPE="${XDG_SESSION_TYPE:-x11}"
 
+# ssh
+export SSH_AUTH_SOCK="/run/user/1000/ssh-agent.socket"
+
 if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
     export PROTON_ENABLE_HDR=1
+    export PROTON_ENABLE_WAYLAND=1
 fi
