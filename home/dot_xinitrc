@@ -5,7 +5,7 @@
 [[ -f ~/.Xresources ]] && xrdb -merge -I$HOME ~/.Xresources
 
 dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP=i3
-systemctl --user import-environment XMODIFIERS QT_IM_MODULES
+systemctl --user import-environment XMODIFIERS QT_IM_MODULES WLR_RENDERER XCURSOR_THEME XCURSOR_SIZE
 
 # start i3wm
 exec i3
