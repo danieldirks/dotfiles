@@ -3,9 +3,10 @@ Description=Sync CalDAV calendars and CardDAV contacts with pimsync
 
 [Service]
 Type=oneshot
-# skip silently when secret-tool lookup fails
-ExecCondition=/usr/bin/sh -c 'secret-tool lookup service pimsync >/dev/null'
+# wait for secret-service to be available; timeout after 15min
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 120); do secret-tool lookup service pimsync >/dev/null 2>&1 && exit 0; sleep 5; done; exit 1'
 ExecStart=/usr/bin/pimsync sync
+TimeoutStartSec=15min
 
 [Install]
 WantedBy=default.target
