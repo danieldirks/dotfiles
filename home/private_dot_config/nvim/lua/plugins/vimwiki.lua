@@ -53,10 +53,14 @@ return {
             }
 
             -- journal template
+            local render_journal = vim.fs.joinpath(vim.fn.stdpath('config'), 'autoload/vimwiki/render_journal.py')
             vim.api.nvim_create_autocmd('BufNewFile', {
-                pattern = "*/journals/*.md",
-                -- use template.md replacing %filename% with the filename excluding path and extension
-                command = [[ silent 0r !cat ~/notes/journals/template.md | sed s/\%filename\%/$(echo '%' | grep -o '[^/]*$' | cut -d. -f1)/g ]],
+                pattern = '*/journals/*.md',
+                command = string.format(
+                    [[silent 0r !python3 '%s' '%%' '%s']],
+                    render_journal,
+                    vimwiki_notes_dir()
+                ),
             })
         end,
     },

@@ -1,0 +1,9 @@
+# {{ title }} ({{ weekday }})
+
+## Log
+{% if events %}
+
+{% for event in events %}
+- {{ event }}
+{% endfor %}
+{% endif %}
