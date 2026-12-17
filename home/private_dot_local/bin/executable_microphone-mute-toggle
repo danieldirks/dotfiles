@@ -1,8 +1,8 @@
 #!/bin/bash
 
-pactl set-source-mute 0 toggle
+pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
-STATE=$(pactl get-source-mute 0 | grep "Mute: yes")
+STATE=$(pactl get-source-mute @DEFAULT_SOURCE@ | grep "Mute: yes")
 if [ -n "$STATE" ]; then
     dunstify --hints=string:x-dunst-stack-tag:mic-mute --timeout=0 --icon=microphone --urgency=critical "Microphone" "muted"
 else
