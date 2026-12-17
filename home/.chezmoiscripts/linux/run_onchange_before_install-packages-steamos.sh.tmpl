@@ -1,8 +1,7 @@
 {{- if eq .osid "linux-steamos" -}}
 
-{{- $flatpaks := (list "io.gitlab.librewolf-community" "com.nextcloud.desktopclient.nextcloud" "org.keepassxc.KeePassXC") -}}
-{{- $flatpaks = concat $flatpaks (list "com.heroicgameslauncher.hgl") -}}
-{{- $flatpaks = concat $flatpaks (list "com.github.mtkennerly.ludusavi") -}}
+{{- $flatpaks := list -}}
+{{- range .packages.steamos.flatpaks }}{{ $flatpaks = concat $flatpaks . }}{{ end -}}
 
 #!/bin/bash
 set -e

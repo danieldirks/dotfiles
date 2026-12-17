@@ -1,3 +1,151 @@
+[packages.arch]
+    base = [
+        ### system
+        ["acpi"],
+        ["bind"],
+        ["chezmoi"],
+        ["imagemagick"],
+        ["make"],
+        ["power-profiles-daemon"],
+        ["rsync"],
+        ["tar"],
+        ["pv"],
+        ["thermald"],
+        ["udisks2"],
+        ["unzip"],
+        ["xdg-user-dirs"],
+        ["flatpak"],
+        ["linux-headers", "mkinitcpio-firmware"],
+        ["snapper", "snap-pac"],
+        ["xdg-desktop-portal", "xdg-desktop-portal-gtk", "xdg-desktop-portal-wlr"],
+        ["qmk", "piper", "libratbag"],
+        ### connectivity
+        ["networkmanager", "networkmanager-openvpn", "nm-connection-editor", "network-manager-applet", "networkmanager-dmenu", "openvpn", "ufw"],
+        ["bluez", "bluez-utils", "blueberry"],
+        ### development
+        ["git", "git-delta"],
+        ["podman", "podman-compose", "podman-docker"],
+        ["kubectl", "helm", "opentofu"],
+        ["python", "python-pip", "npm", "rust"],
+        ### terminal
+        ["zsh", "bat", "btop", "fastfetch", "fd", "fzf", "ripgrep", "zoxide"],
+        ["tmux", "tmuxinator"],
+        ["neovim", "tree-sitter-cli", "python-pynvim", "python-jinja", "luarocks"],
+        ### apps
+        ["keepassxc", "gnupg", "libfido2", "libsecret", "pinentry"],
+        ["khal", "khard", "pimsync"],
+        ["neomutt", "thunderbird"],
+        ["ollama-cuda"],
+    ]
+    graphical = [
+        ### session
+        ["ly"],
+        ["xorg-server", "xorg-xinit", "xorg-apps", "xclip", "xss-lock", "autorandr", "unclutter", "xdotool", "wmctrl"],
+        ["i3-wm", "i3status", "i3blocks", "i3blocks-contrib", "i3lock", "picom", "dunst", "rofi"],
+        ["feh", "scrot", "flameshot", "conky", "dex", "libqalculate", "sysstat", "pacman-contrib"],
+        ["wayland", "wlr-randr", "wdisplays", "kanshi", "wl-clipboard"],
+        ["sway", "swaybg", "sway-nvidia"],
+        ["nvidia-open", "nvidia-settings", "nvidia-utils"],
+        ### audio
+        ["pipewire", "pipewire-audio", "pipewire-alsa", "pipewire-pulse", "pipewire-jack", "alsa-utils", "easyeffects", "lsp-plugins-lv2"],
+        ### theming
+        ["inter-font", "noto-fonts", "noto-fonts-cjk", "noto-fonts-emoji", "noto-fonts-extra", "ttf-cascadia-code-nerd", "ttf-dejavu", "ttf-liberation", "ttf-nunito"],
+        ["catppuccin-gtk-theme-mocha", "catppuccin-cursors-mocha", "papirus-icon-theme"],
+        ### services
+        ["polkit", "mate-polkit"],
+        ["fcitx5"],
+        ### apps
+        ["alacritty"],
+        ["gthumb", "darktable"],
+        ["mpv", "yt-dlp"],
+        ["qutebrowser", "python-adblock", "python-tldextract", "librewolf", "lynx"],
+        ["zathura", "zathura-pdf-mupdf", "zathura-cb"],
+        ["spotify-launcher", "spotifyd", "playerctl"],
+        ["visual-studio-code-bin"],
+        ["signal-desktop"],
+        ["nextcloud-client"],
+        ["nemo", "nemo-fileroller", "nemo-seahorse", "nemo-preview", "gvfs-nfs", "gvfs-smb", "trash-cli"],
+    ]
+    gaming = [
+        ["gamemode", "lib32-gamemode", "gamescope", "mangohud", "wine", "wine-mono", "umu-launcher"],
+        ["heroic-games-launcher", "faugus-launcher", "bottles", "protonplus"],
+        ["steam", "lib32-nvidia-utils"],
+        ["input-remapper", "xpadneo-dkms"],
+        ["ludusavi"],
+        ["discord"],
+    ]
+
+[packages.ubuntu]
+    repos = [
+        { name = "helm", key = "https://baltocdn.com/helm/signing.asc", url = "https://baltocdn.com/helm/stable/debian/", dist = "all", comp = "main" },
+        { name = "kubernetes", key = "https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key", url = "https://pkgs.k8s.io/core:/stable:/v1.30/deb/", dist = "/", comp = "" },
+    ]
+    base = [
+        ["ack"],
+        ["bat"],
+        ["btop"],
+        ["cargo"],
+        ["cmake"],
+        ["curl"],
+        ["fd-find"],
+        ["fzf"],
+        ["gcc"],
+        ["git"],
+        ["gnupg"],
+        ["helm"],
+        ["imagemagick"],
+        ["kubectl"],
+        ["libffi-dev"],
+        ["libimage-exiftool-perl"],
+        ["libsqlite3-dev"],
+        ["libssl-dev"],
+        ["libyaml-dev"],
+        ["make"],
+        ["neofetch"],
+        ["neomutt"],
+        ["npm"],
+        ["pandoc"],
+        ["python3"],
+        ["python3-keyring"],
+        ["python3-pip"],
+        ["python3-pynvim"],
+        ["python3-venv"],
+        ["ripgrep"],
+        ["sc-im"],
+        ["scdaemon"],
+        ["silversearcher-ag"],
+        ["taskwarrior"],
+        ["tldr"],
+        ["tmux"],
+        ["tmuxinator"],
+        ["zlib1g-dev"],
+        ["zoxide"],
+        ["zsh"],
+    ]
+    graphical = [
+        ["firefox"],
+        ["keepassxc"],
+        ["xclip"],
+    ]
+    wsl = [
+        ["wslu"],  # https://wslu.wedotstud.io/wslu/
+    ]
+    snaps = [
+        ["k9s"],
+        ["nvim --classic"],
+        ["ollama"],
+    ]
+    snaps_graphical = [
+        ["code --classic"],
+    ]
+
+[packages.steamos]
+    flatpaks = [
+        ["io.gitlab.librewolf-community", "com.nextcloud.desktopclient.nextcloud", "org.keepassxc.KeePassXC"],
+        ["com.heroicgameslauncher.hgl"],
+        ["com.github.mtkennerly.ludusavi"],
+    ]
+
 [vscode]
     plugins = [
         ### code
@@ -11,6 +159,7 @@
         "pnp.polacode",
         "usernamehw.errorlens",
         "wayou.vscode-todo-highlight",
+        "chrislajoie.vscode-modelines",
         "humao.rest-client",
         "mistralai.mistral-vibe-code",
         ### look & feel

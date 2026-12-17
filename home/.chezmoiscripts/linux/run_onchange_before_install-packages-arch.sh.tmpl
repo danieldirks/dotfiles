@@ -1,66 +1,17 @@
 {{- if eq .osid "linux-arch" -}}
 
-{{- /* system */ -}}
-{{- $packages := (list "acpi" "bind" "chezmoi" "fcitx5" "imagemagick" "make" "power-profiles-daemon" "rsync" "tar" "pv" "thermald" "udisks2" "unzip" "xdg-user-dirs" "flatpak") -}}
-{{- $packages = concat $packages (list "linux-headers" "mkinitcpio-firmware") -}}
-{{- $packages = concat $packages (list "snapper" "snap-pac") -}}
-{{- $packages = concat $packages (list "xdg-desktop-portal" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr") -}}
-{{- $packages = concat $packages (list "qmk" "piper" "libratbag") -}}
-{{- /* connectivity */ -}}
-{{- $packages = concat $packages (list "networkmanager" "networkmanager-openvpn" "nm-connection-editor" "network-manager-applet" "networkmanager-dmenu" "openvpn" "ufw") -}}
-{{- $packages = concat $packages (list "bluez" "bluez-utils" "blueberry") -}}
-{{- /* development */ -}}
-{{- $packages = concat $packages (list "git" "git-delta") -}}
-{{- $packages = concat $packages (list "podman" "podman-compose" "podman-docker") -}}
-{{- $packages = concat $packages (list "kubectl" "helm" "opentofu") -}}
-{{- $packages = concat $packages (list "python" "python-pip" "npm" "rust") -}}
-{{- /* terminal */ -}}
-{{- $packages = concat $packages (list "zsh" "bat" "btop" "fastfetch" "fd" "fzf" "ripgrep" "zoxide") -}}
-{{- $packages = concat $packages (list "tmux" "tmuxinator") -}}
-{{- $packages = concat $packages (list "neovim" "tree-sitter-cli" "python-pynvim" "python-jinja" "luarocks") -}}
-{{- /* apps */ -}}
-{{- $packages = concat $packages (list "keepassxc" "gnupg" "libfido2" "libsecret" "pinentry") -}}
-{{- $packages = concat $packages (list "khal" "khard" "pimsync") -}}
-{{- $packages = concat $packages (list "neomutt" "thunderbird") -}}
-{{- $packages = concat $packages (list "ollama-cuda") -}}
+{{- $groups := .packages.arch.base -}}
 
 {{- if not .headless -}}
-{{- /* graphical session */ -}}
-{{- $packages = concat $packages (list "ly") -}}
-{{- $packages = concat $packages (list "xorg-server" "xorg-xinit" "xorg-apps" "xclip" "xss-lock" "autorandr" "unclutter" "xdotool" "wmctrl") -}}
-{{- $packages = concat $packages (list "i3-wm" "i3status" "i3blocks" "i3blocks-contrib" "i3lock" "picom" "dunst" "rofi") -}}
-{{- $packages = concat $packages (list "feh" "scrot" "flameshot" "conky" "dex" "libqalculate" "sysstat" "pacman-contrib") -}}
-{{- $packages = concat $packages (list "wayland" "wlr-randr" "wdisplays" "kanshi" "wl-clipboard") -}}
-{{- $packages = concat $packages (list "sway" "swaybg" "sway-nvidia") -}}
-{{- $packages = concat $packages (list "nvidia-open" "nvidia-settings" "nvidia-utils") -}}
-{{- /* audio */ -}}
-{{- $packages = concat $packages (list "pipewire" "pipewire-audio" "pipewire-alsa" "pipewire-pulse" "pipewire-jack" "alsa-utils" "easyeffects" "lsp-plugins-lv2") -}}
-{{- /* theming */ -}}
-{{- $packages = concat $packages (list "inter-font" "noto-fonts" "noto-fonts-cjk" "noto-fonts-emoji" "noto-fonts-extra" "ttf-cascadia-code-nerd" "ttf-dejavu" "ttf-liberation" "ttf-nunito") -}}
-{{- $packages = concat $packages (list "catppuccin-gtk-theme-mocha" "catppuccin-cursors-mocha" "papirus-icon-theme") -}}
-{{- /* services */ -}}
-{{- $packages = concat $packages (list "polkit" "mate-polkit") -}}
-{{- /* apps */ -}}
-{{- $packages = concat $packages (list "alacritty") -}}
-{{- $packages = concat $packages (list "gthumb" "darktable") -}}
-{{- $packages = concat $packages (list "mpv" "yt-dlp") -}}
-{{- $packages = concat $packages (list "qutebrowser" "python-adblock" "python-tldextract" "librewolf" "lynx") -}}
-{{- $packages = concat $packages (list "zathura" "zathura-pdf-mupdf" "zathura-cb") -}}
-{{- $packages = concat $packages (list "spotify-launcher" "spotifyd" "playerctl") -}}
-{{- $packages = concat $packages (list "visual-studio-code-bin") -}}
-{{- $packages = concat $packages (list "signal-desktop") -}}
-{{- $packages = concat $packages (list "nextcloud-client") -}}
-{{- $packages = concat $packages (list "nemo" "nemo-fileroller" "nemo-seahorse" "nemo-preview" "gvfs-nfs" "gvfs-smb" "trash-cli") -}}
+{{-   $groups = concat $groups .packages.arch.graphical -}}
 {{- end -}}
 
 {{- if .gaming -}}
-{{- $packages = concat $packages (list "gamemode" "lib32-gamemode" "gamescope" "mangohud" "wine" "wine-mono" "umu-launcher") -}}
-{{- $packages = concat $packages (list "heroic-games-launcher" "faugus-launcher" "bottles" "protonplus") -}}
-{{- $packages = concat $packages (list "steam" "lib32-nvidia-utils") -}}
-{{- $packages = concat $packages (list "input-remapper" "xpadneo-dkms") -}}
-{{- $packages = concat $packages (list "ludusavi") -}}
-{{- $packages = concat $packages (list "discord") -}}
+{{-   $groups = concat $groups .packages.arch.gaming -}}
 {{- end -}}
+
+{{- $packages := list -}}
+{{- range $groups }}{{ $packages = concat $packages . }}{{ end -}}
 
 #!/bin/bash
 set -e
