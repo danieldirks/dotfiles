@@ -1,0 +1,129 @@
+#!/bin/bash
+# vim: ft=bash
+# health check: read-only status of updates, backups and system state
+
+HI='\033[33m'
+OK='\033[32m'
+NO='\033[31m'
+CL='\033[0m'
+
+set -u
+
+fail=0
+
+pass() { echo -e " ${OK} ok ${CL} $*"; }
+fail() { echo -e " ${NO}FAIL${CL} $*"; fail=1; }
+info() { echo -e " ${HI} -- ${CL} $*"; }
+
+
+{{ if eq .osid "linux-arch" -}}
+# sudo password prompt
+if command -v snapper >/dev/null && [[ $(findmnt -no FSTYPE /) == "btrfs" ]]; then
+    sudo -v
+fi
+{{- end }}
+
+
+###############
+### updates ###
+###############
+
+echo -e "\n${HI}updates${CL}"
+
+pending() { # pending <kind> <count>
+    if [[ $2 -eq 0 ]]; then
+        pass "no $1 updates pending"
+    else
+        fail "$2 $1 updates pending"
+    fi
+}
+
+{{ if eq .osid "linux-arch" -}}
+pending "package" "$(checkupdates 2>/dev/null | wc -l)"
+{{- else if eq .osid "linux-ubuntu" -}}
+pending "package" "$(apt list --upgradable 2>/dev/null | grep -c upgradable)"
+pending "snap" "$(snap refresh --list 2>/dev/null | tail -n +2 | grep -c .)"
+{{- end }}
+
+{{ if hasPrefix "linux" .osid -}}
+if command -v flatpak >/dev/null; then
+    pending "flatpak" "$(flatpak remote-ls --updates 2>/dev/null | wc -l)"
+else
+    info "flatpak not installed"
+fi
+{{- end }}
+
+
+{{ if eq .osid "linux-arch" -}}
+##############
+### backup ###
+##############
+
+echo -e "\n${HI}backup${CL}"
+
+if command -v snapper >/dev/null && [[ $(findmnt -no FSTYPE /) == "btrfs" ]] && sudo snapper list-configs 2>/dev/null | grep -q '^root'; then
+    list=$(sudo snapper --csvout --no-headers -c root list --columns number,date,userdata 2>/dev/null)
+    if [[ -z $list ]]; then
+        fail "snapper root config has no snapshots (run dots backup)"
+    else
+        newest=$(echo "$list" | awk -F, '{print $2}' | sort | tail -1)
+        ts=$(date -d "$newest" +%s 2>/dev/null) || ts=0
+        age=$(( ($(date +%s) - ts) / 86400 ))
+        if [[ $age -le 7 ]]; then
+            pass "newest snapshot is ${age}d old"
+        else
+            fail "newest snapshot is ${age}d old (>7d)"
+        fi
+        if echo "$list" | grep -q 'important=yes'; then
+            pass "manual snapshot present"
+        else
+            fail "no manual snapshot (important=yes)"
+        fi
+    fi
+else
+    info "no snapper root config, skipping snapshot checks"
+fi
+{{- end }}
+
+
+##############
+### system ###
+##############
+
+echo -e "\n${HI}system${CL}"
+
+{{ if or (eq .osid "linux-arch") (eq .osid "linux-ubuntu") -}}
+n=$(systemctl --failed --no-legend --plain 2>/dev/null | wc -l)
+if [[ $n -eq 0 ]]; then
+    pass "no failed systemd units"
+else
+    fail "$n failed systemd unit(s)"
+fi
+{{- end }}
+
+use=$(df -P / | awk 'NR==2 {gsub(/%/, "", $5); print $5}')
+if [[ $use -ge 90 ]]; then
+    fail "root filesystem ${use}% full"
+else
+    pass "root filesystem ${use}% full"
+fi
+
+drift=$(chezmoi status 2>/dev/null)
+if [[ -z $drift ]]; then
+    pass "dotfiles in sync"
+else
+    fail "dotfiles changed"
+fi
+
+
+###############
+### summary ###
+###############
+
+echo
+if [[ $fail -eq 0 ]]; then
+    echo -e "${OK}all checks passed${CL}"
+else
+    echo -e "${NO}some checks failed${CL}"
+fi
+exit "$fail"

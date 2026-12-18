@@ -10,7 +10,10 @@ case $1 in
     "clean")
         exec dots-clean "${@:2}"
         ;;
+    "health")
+        exec dots-health "${@:2}"
+        ;;
     *)
-        echo "usage: dots update|backup|clean"
+        echo "usage: dots update|backup|clean|health"
         ;;
 esac
