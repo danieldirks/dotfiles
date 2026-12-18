@@ -288,10 +288,7 @@ popup_during_fullscreen smart
 #############
 
 # session env
-set $ELECTRON_OZONE_PLATFORM_HINT x11
-set $PROTON_ENABLE_WAYLAND_DRIVER 1
-exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway ELECTRON_OZONE_PLATFORM_HINT=x11 PROTON_ENABLE_WAYLAND_DRIVER=1
-exec --no-startup-id systemctl --user import-environment XMODIFIERS QT_IM_MODULES
+exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway ELECTRON_OZONE_PLATFORM_HINT=wayland PROTON_ENABLE_WAYLAND_DRIVER=1
 
 # autostart desktop entries from $XDG_CONFIG_HOME/autostart and /etc/xdg/autostart
 # create with: dex -c <path> -t ~/.config/autostart/
@@ -303,7 +300,7 @@ input type:pointer {
     accel_profile "flat"
     pointer_accel 0
 }
-# keyboard layout is customized at firmware level (QMK), nothing to set here
+# keyboard layout is customized at firmware level
 seat seat0 hide_cursor 3000
 seat seat0 xcursor_theme catppuccin-mocha-rosewater-cursors 16
 
