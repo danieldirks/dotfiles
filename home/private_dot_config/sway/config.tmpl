@@ -312,7 +312,8 @@ exec --no-startup-id playerctld daemon
 
 # wallpaper
 output "*" bg ~/.wallpaper.jpg fill
-exec_always --no-startup-id killall conky; sleep 1 && conky  # needs compositor for transparency
+exec_always --no-startup-id killall conky
+exec_always --no-startup-id sleep 1 && conky
 
 # scratchpad
 exec --no-startup-id alacritty --class scratchpad -o window.dimensions.columns=240 -o window.dimensions.lines=63 --command nvim -c "VimwikiIndex"

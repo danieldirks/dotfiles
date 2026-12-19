@@ -310,7 +310,8 @@ exec --no-startup-id playerctld daemon
 
 # wallpaper
 exec_always --no-startup-id sleep 1 && feh --bg-scale ~/.wallpaper.jpg
-exec_always --no-startup-id killall conky; sleep 1 && conky  # needs compositor for transparency
+exec_always --no-startup-id killall conky
+exec_always --no-startup-id sleep 1 && conky  # needs compositor for transparency
 
 # scratchpad
 exec --no-startup-id alacritty --class scratchpad --command nvim -c "VimwikiIndex"
