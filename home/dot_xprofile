@@ -1,0 +1,13 @@
+# X11 session env (ly sources ~/.xprofile only when XDG_SESSION_TYPE=x11;
+# ~/.xinitrc sources it for startx). On wayland only XMODIFIERS is set (zprofile).
+# input method per the fcitx5 wiki:
+export XMODIFIERS=@im=fcitx
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export SDK_IM_MODULE=fcitx
+export SDL_IM_MODULE=fcitx
+
+# unset the wayland-only vars on the x11 session
+unset ENABLE_HDR_WSI PROTON_ENABLE_WAYLAND_DRIVER PROTON_ENABLE_HDR PROTON_ENABLE_WAYLAND
+
+# vim: ft=sh

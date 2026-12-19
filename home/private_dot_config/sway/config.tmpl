@@ -287,8 +287,8 @@ popup_during_fullscreen smart
 # autostart #
 #############
 
-# session env
-exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway ELECTRON_OZONE_PLATFORM_HINT=wayland PROTON_ENABLE_WAYLAND_DRIVER=1
+# session env for dbus launched apps
+exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 
 # autostart desktop entries from $XDG_CONFIG_HOME/autostart and /etc/xdg/autostart
 # create with: dex -c <path> -t ~/.config/autostart/
