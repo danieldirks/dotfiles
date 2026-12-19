@@ -44,4 +44,8 @@ sudo usermod --append --groups gamemode,input $(whoami)
 sudo setcap cap_sys_nice+ep "$(command -v gamescope)"
 {{- end }}
 
+if getent group realtime &> /dev/null; then
+    sudo usermod --append --groups realtime $(whoami)
+fi
+
 {{- end }}

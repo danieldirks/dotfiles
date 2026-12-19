@@ -47,7 +47,7 @@
         ["sway", "swaybg", "sway-nvidia"],
         ["nvidia-open", "nvidia-settings", "nvidia-utils"],
         ### audio
-        ["pipewire", "pipewire-audio", "pipewire-alsa", "pipewire-pulse", "pipewire-jack", "alsa-utils", "easyeffects", "lsp-plugins-lv2"],
+        ["pipewire", "pipewire-audio", "pipewire-alsa", "pipewire-pulse", "pipewire-jack", "alsa-utils", "easyeffects", "lsp-plugins-lv2", "realtime-privileges"],
         ### theming
         ["inter-font", "noto-fonts", "noto-fonts-cjk", "noto-fonts-emoji", "noto-fonts-extra", "ttf-cascadia-code-nerd", "ttf-dejavu", "ttf-liberation", "ttf-nunito"],
         ["catppuccin-gtk-theme-mocha", "catppuccin-cursors-mocha", "papirus-icon-theme"],
@@ -68,6 +68,7 @@
     ]
     gaming = [
         ["gamemode", "lib32-gamemode", "gamescope", "mangohud", "wine", "wine-mono", "umu-launcher"],
+        ["lib32-pipewire", "lib32-pipewire-jack"],
         ["heroic-games-launcher", "faugus-launcher", "bottles", "protonplus"],
         ["steam", "lib32-nvidia-utils"],
         ["input-remapper", "xpadneo-dkms"],

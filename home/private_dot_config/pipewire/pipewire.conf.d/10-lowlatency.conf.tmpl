@@ -1,0 +1,7 @@
+{{- if eq .osid "linux-arch" -}}
+context.properties = {
+    default.clock.quantum     = 512
+    default.clock.min-quantum = 64
+    default.clock.max-quantum = 2048
+}
+{{ end -}}
