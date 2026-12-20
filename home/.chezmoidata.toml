@@ -142,7 +142,7 @@
 
 [packages.steamos]
     flatpaks = [
-        ["io.gitlab.librewolf-community", "com.nextcloud.desktopclient.nextcloud", "org.keepassxc.KeePassXC"],
+        ["io.gitlab.librewolf-community", "com.nextcloud.desktopclient.nextcloud", "org.keepassxc.KeePassXC", "com.vysp3r.ProtonPlus"],
         ["com.heroicgameslauncher.hgl"],
         ["com.github.mtkennerly.ludusavi"],
     ]
