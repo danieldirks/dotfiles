@@ -67,7 +67,7 @@
         ["nemo", "nemo-fileroller", "nemo-seahorse", "nemo-preview", "gvfs-nfs", "gvfs-smb", "trash-cli"],
     ]
     gaming = [
-        ["gamemode", "lib32-gamemode", "gamescope", "mangohud", "wine", "wine-mono", "umu-launcher"],
+        ["gamemode", "lib32-gamemode", "gamescope", "mangohud", "lib32-mangohud", "wine", "wine-mono", "umu-launcher"],
         ["lib32-pipewire", "lib32-pipewire-jack"],
         ["heroic-games-launcher", "faugus-launcher", "bottles", "protonplus"],
         ["steam", "lib32-nvidia-utils"],

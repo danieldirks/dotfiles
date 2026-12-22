@@ -1,0 +1,65 @@
+#!/bin/bash
+# Run a command with HDR and adaptive sync on a sway output.
+# Usage: hdrrun <output> <command...>
+
+set -u
+set -o pipefail
+PATH=/usr/bin:/bin
+
+[ $# -ge 2 ] || { echo "usage: hdrrun <output> <command...>" >&2; exit 1; }
+output=$1
+shift
+
+for cmd in swaymsg python3; do
+    command -v "$cmd" >/dev/null || { echo "hdrrun: missing command: $cmd" >&2; exit 1; }
+done
+
+sock=${SWAYSOCK:-}
+if [ -z "$sock" ]; then
+    socks=(/run/user/"$(id -u)"/sway-ipc.*.sock)
+    sock=${socks[0]:-}
+fi
+[ -S "$sock" ] || { echo "hdrrun: no sway IPC socket found" >&2; exit 1; }
+
+state=$(swaymsg -s "$sock" -t get_outputs | python3 -c '
+import json, sys
+
+name = sys.argv[1]
+outputs = json.load(sys.stdin)
+output = next((item for item in outputs if item.get("name") == name), None)
+if output is None:
+    raise SystemExit(f"output not found: {name}")
+if "hdr" not in output or "adaptive_sync_status" not in output:
+    raise SystemExit(f"output state unavailable: {name}")
+print("on" if output["hdr"] else "off",
+      "on" if output["adaptive_sync_status"] == "enabled" else "off")
+' "$output") || { echo "hdrrun: could not read state for $output" >&2; exit 1; }
+read -r old_hdr old_vrr <<< "$state"
+
+restore() {
+    status=$?
+    trap - EXIT INT TERM HUP
+    if ! swaymsg -s "$sock" output "$output" hdr "$old_hdr"; then
+        echo "hdrrun: failed to restore HDR on $output" >&2
+        status=1
+    fi
+    if ! swaymsg -s "$sock" output "$output" adaptive_sync "$old_vrr"; then
+        echo "hdrrun: failed to restore adaptive sync on $output" >&2
+        status=1
+    fi
+    exit "$status"
+}
+trap restore EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+
+if ! swaymsg -s "$sock" output "$output" hdr on; then
+    echo "hdrrun: failed to enable HDR on $output" >&2
+    exit 1
+fi
+if ! swaymsg -s "$sock" output "$output" adaptive_sync on; then
+    echo "hdrrun: failed to enable adaptive sync on $output" >&2
+    exit 1
+fi
+
+"$@"
