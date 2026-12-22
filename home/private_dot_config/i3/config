@@ -4,6 +4,17 @@
 # modifier (super key)
 set $mod Mod4
 
+# workspace aliases
+set $ws1  "1:"
+set $ws2  "2:"
+set $ws3  "3:"
+set $ws4  "4:󰍩"
+set $ws5  "5:"
+set $ws6  "6:6"
+set $ws7  "7:7"
+set $ws8  "8:8"
+set $ws9  "9:󰒓"
+
 # config
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
@@ -22,6 +33,10 @@ bindsym $mod+t exec i3-sensible-terminal
 bindsym $mod+F1 exec librewolf
 bindsym $mod+F2 exec nemo
 bindsym $mod+F3 workspace $ws1; exec thunderbird
+bindsym $mod+F4 exec gthumb
+bindsym $mod+F5 workspace $ws3; exec heroic
+bindsym $mod+F6 workspace $ws3; exec steam
+bindsym $mod+F7 workspace $ws4; exec discord
 
 # media control
 bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
@@ -113,16 +128,6 @@ bindsym $mod+Shift+comma exec --no-startup-id dunstctl history-pop
 ##############
 # workspaces #
 ##############
-
-set $ws1  "1:"
-set $ws2  "2:"
-set $ws3  "3:"
-set $ws4  "4:󰍩"
-set $ws5  "5:"
-set $ws6  "6:6"
-set $ws7  "7:7"
-set $ws8  "8:8"
-set $ws9  "9:󰒓"
 
 # focus workspace
 bindsym $mod+1 workspace $ws1
