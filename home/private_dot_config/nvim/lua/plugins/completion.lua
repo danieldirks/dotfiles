@@ -66,12 +66,14 @@ local function vimwiki_source()
             -- use only the file name without path and extension as label
             local note_name = vim.fn.fnamemodify(relative_path, ":t:r")
 
-            -- determin page title from markdown
-            local note_title = Path:new(file):head(1)
-            if note_title:match('^# .*') then
-                note_title = string.sub(note_title, 3)
-            else
-                note_title = note_name
+            -- determine page title from the first h1 header anywhere in the file
+            local note_title = note_name
+            for line in Path:new(file):read():gmatch("[^\r\n]+") do
+                local header = line:match("^# (.+)$")
+                if header then
+                    note_title = header
+                    break
+                end
             end
 
             table.insert(items, {
