@@ -11,8 +11,6 @@ configuration{
     display-ssh: "  SSH ";
     display-calc: "  Calc ";
 
-    location: 2;
-    yoffset: 100;
     disable-history: false;
     sidebar-mode: true;
 
