@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 
-# check: aliases.zsh        {{ include "private_dot_config/zsh/aliases.zsh.tmpl" | sha256sum }}
+# check: aliases.sh         {{ include "private_dot_config/shell/aliases.sh.tmpl" | sha256sum }}
 # check: .zshrc             {{ include "dot_zshrc" | sha256sum }}
 
 chsh -s $(type -p zsh)
 
 # rebuild completion cache
-rm -f ~/.zcompdump*
+rm -f ~/.zcompdump* "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions/.zcompdump"*

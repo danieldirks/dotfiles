@@ -22,7 +22,7 @@ ZSH_THEME_GIT_PROMPT_REBASE='%F{yellow}|REBASE'
 ZSH_THEME_GIT_PROMPT_BISECT='%F{yellow}|BISECT'
 
 
-PS1='%F{blue}%1~%f:%F{cyan}$(env LANG=C ls -l|grep -v "total"|wc -l|xargs)%f'
+PS1='%F{blue}%1~%f:%F{cyan}$(LANG=C ls -1 | wc -l | xargs)%f'
 PS1+='$(git_super_status)'
 PS1+=' %(?.%F{green}.%F{red})%(!.#.»)%f '
 PS2='› '

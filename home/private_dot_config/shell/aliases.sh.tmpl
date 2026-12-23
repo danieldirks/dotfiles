@@ -1,0 +1,68 @@
+# vim: ft=sh
+
+# shell
+if command -v bat >/dev/null 2>&1; then
+    alias cat='bat --style=plain'
+elif command -v batcat >/dev/null 2>&1; then
+    alias cat='batcat --style=plain'
+fi
+if command -v z >/dev/null 2>&1; then
+    alias cd=z
+fi
+if command ls --version >/dev/null 2>&1; then
+    alias ls='ls --color=auto --group-directories-first'
+    alias ll='ls -lh --color=auto --group-directories-first'
+else
+    alias ls='ls -G'
+    alias ll='ls -lh -G'
+fi
+alias vim=nvim
+
+# chezmoi
+alias c=chezmoi
+alias ca='chezmoi apply'
+alias ce='chezmoi edit'
+
+# git
+alias groot='cd "$(git rev-parse --show-toplevel || echo .)"'
+
+# helper
+_shell_o() {
+    local _shell_fd
+    if command -v fd >/dev/null 2>&1; then
+        _shell_fd=fd
+    elif command -v fdfind >/dev/null 2>&1; then
+        _shell_fd=fdfind
+    else
+        printf 'o: fd or fdfind is required\n' >&2
+        return 1
+    fi
+
+    # Null delimiters preserve filenames; the wrapper handles empty input.
+    "$_shell_fd" -Ht f -0 -E .git |
+        fzf-tmux -p --read0 --print0 |
+        xargs -0 sh -c '[ "$#" -eq 0 ] || exec nvim "$@"' sh
+}
+alias o=_shell_o
+alias ytd='yt-dlp --write-sub --all-subs --convert-subs=srt --write-thumbnail'
+alias chat="ollama run mistral:latest"
+
+# tmux
+alias tm='tmuxinator'
+
+# mutt
+alias mutt=neomutt
+
+# pandoc
+md2beamer() {
+    if [ "$#" -ne 1 ]; then
+        printf 'usage: md2beamer <basename>\n' >&2
+        return 2
+    fi
+    pandoc -t beamer "${1}.md" --listings -o "${1}.pdf"
+}
+
+{{ if (and (eq .osid "linux-ubuntu") (.wsl)) -}}
+# wsl
+alias open='wslview'
+{{- end }}

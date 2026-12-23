@@ -1,0 +1,10 @@
+#!/bin/bash
+
+SHELL_BASE="${XDG_CONFIG_HOME:-$HOME/.config}/shell"
+
+source "$SHELL_BASE/path.sh"
+source "$SHELL_BASE/session.sh"
+
+if [ -r "$HOME/.bashrc" ]; then
+    source "$HOME/.bashrc"
+fi

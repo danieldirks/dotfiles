@@ -1,0 +1,46 @@
+# vim: ft=sh
+
+# add user's private bin to path
+if [ -d "$HOME/.local/bin" ] ; then
+    case ":$PATH:" in
+        *":$HOME/.local/bin:"*) ;;
+        *) export PATH="$PATH:$HOME/.local/bin" ;;
+    esac
+fi
+
+# add snap bin to path
+snap_bin_path="/snap/bin"
+case ":$PATH:" in
+    *":$snap_bin_path:"*) ;;
+    *) export PATH="$PATH:$snap_bin_path" ;;
+esac
+unset snap_bin_path
+
+# add asdf shims to path
+asdf_shims="${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
+case ":$PATH:" in
+    *":$asdf_shims:"*) ;;
+    *) export PATH="$asdf_shims:$PATH" ;;
+esac
+unset asdf_shims
+
+{{- if eq .osid "darwin" }}
+# setup homebrew path on darwin
+if [ -x "/opt/homebrew/bin/brew" ] && [ "${_SHELL_HOMEBREW_INITIALIZED:-0}" != 1 ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+    _SHELL_HOMEBREW_INITIALIZED=1
+fi
+
+# prioritize coreutils over bsd variants
+coreutils_bin="/opt/homebrew/opt/coreutils/libexec/gnubin"
+case ":$PATH:" in
+    *":$coreutils_bin:"*) ;;
+    *) export PATH="$coreutils_bin:$PATH" ;;
+esac
+coreutils_man="/opt/homebrew/opt/coreutils/libexec/gnuman"
+case ":${MANPATH:-}:" in
+    *":$coreutils_man:"*) ;;
+    *) export MANPATH="$coreutils_man:${MANPATH:-}" ;;
+esac
+unset coreutils_bin coreutils_man
+{{- end }}

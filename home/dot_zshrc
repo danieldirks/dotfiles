@@ -1,35 +1,28 @@
-autoload -Uz bashcompinit && bashcompinit
-autoload -Uz compinit && compinit
-autoload -Uz promptinit && promptinit
-setopt autocd
-setopt correct_all
-ttyctl -f
-
-ZSH_BASE=${XDG_CONFIG_HOME:-${HOME}/.config}/zsh
+ZSH_BASE="${XDG_CONFIG_HOME:-${HOME}/.config}/zsh"
+SHELL_BASE="${XDG_CONFIG_HOME:-${HOME}/.config}/shell"
 ZSH_CACHE_DIR=${XDG_CACHE_HOME:-${HOME}/.cache}/zsh
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 ZVM_VI_INSERT_ESCAPE_BINDKEY="jk"
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#585b70"  # catppuccin mocha surface2
 
-export BROWSER='librewolf'
-export EDITOR='nvim'
-export PAGER='bat'
+mkdir -p "$ZSH_CACHE_DIR/completions"
+ZSH_COMPDUMP="$ZSH_CACHE_DIR/completions/.zcompdump"
 
-# locale, see `locale`
-export LC_COLLATE=C  # sorting collation (uppercase before lowercase)
-export LC_TIME=en_DK.UTF-8  # iso date
-export TIME_STYLE=long-iso
+autoload -Uz bashcompinit && bashcompinit
+autoload -Uz compinit && compinit -d "$ZSH_COMPDUMP"
+autoload -Uz promptinit && promptinit
+setopt autocd
+setopt correct_all
+ttyctl -f
 
-# setup homebrew path on darwin
-if [[ -f "/opt/homebrew/bin/brew" ]] then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
+source "$SHELL_BASE/env.sh"
+source "$SHELL_BASE/path.sh"
+source "$SHELL_BASE/fzf.sh"
 
 # history
 HISTFILE=~/.zsh_history
-HISTSIZE=5000       # lenght of loaded hist in memory
+HISTSIZE=5000       # length of loaded hist in memory
 SAVEHIST=$HISTSIZE  # max lines saved in HISTFILE
-HISTDUP=erase
 setopt appendhistory
 setopt sharehistory
 setopt hist_ignore_space
@@ -39,9 +32,9 @@ setopt hist_ignore_dups
 setopt hist_find_no_dups
 
 # setup zinit
-if [ ! -d "$ZINIT_HOME" ]; then
-   mkdir -p "$(dirname $ZINIT_HOME)"
-   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+if [ ! -r "${ZINIT_HOME}/zinit.zsh" ]; then
+    print -u2 "zinit not found; run 'chezmoi apply' to install it"
+    return 1
 fi
 source "${ZINIT_HOME}/zinit.zsh"
 #unalias zi  # remove zinit alias for zoxide to use
@@ -86,25 +79,17 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'   # match case insensitiv
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+source "$SHELL_BASE/dircolors.sh"
 if command -v dircolors > /dev/null; then
     # color completions
-    test -r "~/.dir_colors" && eval $(dircolors ~/.dir_colors)
     zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 else
-    export CLICOLOR=1
     zstyle ':completion:*:default' list-colors ''
 fi
 
 # theming
-source $ZSH_BASE/themes/oneline.zsh-theme
+source "$ZSH_BASE/themes/oneline.zsh-theme"
 
 # customizations
-source $ZSH_BASE/aliases.zsh
-source $ZSH_BASE/fzf-tab.zsh
-source ~/.config/fzf/fzf.sh
-
-# pass
-export PASSWORD_STORE_GENERATED_LENGTH=64
-
-# latex
-export TEXMFHOME=~/.config/texmf
+source "$SHELL_BASE/aliases.sh"
+source "$ZSH_BASE/fzf-tab.zsh"

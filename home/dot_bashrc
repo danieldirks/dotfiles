@@ -1,14 +1,15 @@
-BASH_BASE=$HOME/.config/bash
+BASH_BASE="${XDG_CONFIG_HOME:-$HOME/.config}/bash"
+SHELL_BASE="${XDG_CONFIG_HOME:-$HOME/.config}/shell"
 
-source $BASH_BASE/prompt.bash
-
+source "$SHELL_BASE/env.sh"
+source "$SHELL_BASE/path.sh"
+source "$SHELL_BASE/fzf.sh"
+source "$BASH_BASE/prompt.bash"
+source "$BASH_BASE/asdf.bash"
+source "$BASH_BASE/zoxide.bash"
+source "$BASH_BASE/fzf.bash"
 
 # set dircolors for ls and fd
-if command -v dircolors > /dev/null; then
-    test -r "~/.dir_colors" && eval $(dircolors ~/.dir_colors)
-else
-    export CLICOLOR=1
-fi
+source "$SHELL_BASE/dircolors.sh"
 
-
-source $BASH_BASE/aliases.bash
+source "$SHELL_BASE/aliases.sh"
