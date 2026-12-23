@@ -12,10 +12,18 @@ return {
             vim.keymap.set('n', '<leader>fg', builtin.git_files, { desc = 'git file' })
             vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'buffer' })
             vim.keymap.set('n', '<leader>fw', function()
-                builtin.find_files({ cwd = vimwiki_notes_dir() })
+                builtin.find_files({
+                    cwd = vimwiki_notes_dir(),
+                    find_command = { 'rg', '--files', '--glob', '*.md' },
+                    prompt_title = 'Find Notes',
+                })
             end, { desc = 'note' })
             vim.keymap.set('n', '<leader>fW', function()
-                builtin.live_grep({ cwd = vimwiki_notes_dir() })
+                builtin.live_grep({
+                    cwd = vimwiki_notes_dir(),
+                    type_filter = 'md',
+                    prompt_title = 'Search Notes',
+                })
             end, { desc = 'note content' })
         end,
     },
