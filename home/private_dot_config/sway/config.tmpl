@@ -293,7 +293,7 @@ popup_during_fullscreen smart
 #############
 
 # session env for dbus launched apps
-exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway && systemctl --user restart xdg-desktop-portal.service xdg-desktop-portal-wlr.service
 
 # autostart desktop entries from $XDG_CONFIG_HOME/autostart and /etc/xdg/autostart
 # create with: dex -c <path> -t ~/.config/autostart/

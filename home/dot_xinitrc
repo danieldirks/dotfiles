@@ -7,7 +7,8 @@
 # x11 session env
 . "$HOME/.xprofile"
 
-dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP=i3
+dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP=i3 && systemctl --user restart xdg-desktop-portal.service
+systemctl --user unset-environment WAYLAND_DISPLAY
 
 # start i3wm
 exec i3
